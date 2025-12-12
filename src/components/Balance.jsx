@@ -1,8 +1,16 @@
-const Balance = ({balance}) => {
+import {store} from "../configureStore/store.js"
+import {useSyncExternalStore} from "react";
+import {useDispatch, useSelector} from "react-redux";
+
+const Balance = () => {
+
+    const balance = useSelector(state => state.balance)
+
+
     return (
-        <div>
-            <h1>Bank</h1>
-            <h2>Balance = {balance}</h2>
+        <div className='text-center text-uppercase'>
+            <h1 className={'font-bold text-8xl text-[gold]'}>Iron Bank of Braavos</h1>
+            <h2 className={'text-7xl text-[firebrick]'}>Balance = {balance}</h2>
         </div>
     )
 }
